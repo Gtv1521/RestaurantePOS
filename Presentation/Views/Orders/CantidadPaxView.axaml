@@ -3,12 +3,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             xmlns:i="https://github.com/projektanker/icons.avalonia"
              xmlns:vm="using:MiComanderaApp.ViewModels.Orders"
              x:DataType="vm:CantidadPaxViewModel"
              x:Class="MiComanderaApp.Views.Orders.CantidadPaxView"
              Background="{DynamicResource FondoPrincipal}"
              FontFamily="Courier New, JetBrains Mono, monospace">
+             <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
   <Grid ColumnDefinitions="*, *">
 
@@ -63,7 +63,7 @@
           <!-- Fila 4 -->
           <Button Grid.Row="3" Grid.Column="0" Content=" " Classes="KeypadBtn"/>
           <Button Grid.Row="3" Grid.Column="1" Content="0" Command="{Binding AddDigitCommand}" CommandParameter="0" Classes="KeypadBtn"/>
-          <Button Grid.Row="3" Grid.Column="2" Command="{Binding DeleteDigitCommand}" Classes="KeypadBtn" i:Attached.Icon="fa-solid fa-delete-left"/>
+          <Button Grid.Row="3" Grid.Column="2" Command="{Binding DeleteDigitCommand}" Classes="KeypadBtn" />
 
           <Grid Grid.Row="4"
                 Grid.Column="0"
@@ -97,8 +97,8 @@
 
     <!-- Panel Derecho: Icono -->
     <Panel Grid.Column="1" Background="#78DCCCCC">
-      <i:Icon Value="fa-solid fa-utensils" FontSize="200" Foreground="#362D42"
-              HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <!-- <i:Icon Value="fa-solid fa-utensils" FontSize="200" Foreground="#362D42"
+              HorizontalAlignment="Center" VerticalAlignment="Center" /> -->
     </Panel>
   </Grid>
 </UserControl>

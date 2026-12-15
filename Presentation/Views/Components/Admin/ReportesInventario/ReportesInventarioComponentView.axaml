@@ -2,13 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:i="https://github.com/projektanker/icons.avalonia"
              xmlns:vm="using:MiComanderaApp.ViewModels.Components.Admin"
              xmlns:models="using:MiComanderaApp.Core.Domain.Models"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
              x:Class="MiComanderaApp.Views.Components.Admin.ReportesInventarioComponentView"
              x:DataType="vm:ReportesInventarioViewModel"
              x:Name="Root">
+             <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
   <UserControl.Styles>
     <Style Selector="Border.Card">
@@ -64,7 +64,7 @@
                   Command="{Binding CargarReporteCommand}"
                   VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-rotate" FontSize="13" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-rotate" FontSize="13" VerticalAlignment="Center"/> -->
               <TextBlock Text="Actualizar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>

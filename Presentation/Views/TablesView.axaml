@@ -193,314 +193,299 @@
     <!--  DISTRIBUCIÓN PRINCIPAL                         -->
     <!-- ================================================ -->
 
-    <Grid RowDefinitions="Auto,*" >
-        <Border Background="{DynamicResource FondoTarjeta}"
-                BorderThickness="1"
-                CornerRadius="12"
-                Padding="15"
-                Margin="10">
-            <Grid Grid.Row="0"
-                  Margin="5"
-
-                  ColumnDefinitions="*, Auto">
-
-                <!-- Título -->
-                <StackPanel Grid.Column="0" Spacing="4">
-                    <TextBlock Text="{Binding ViewTitle}"
-                               FontSize="26"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource TextoColor}" />
-                    <TextBlock Text="Selecciona una mesa para gestionar pedidos"
-                               FontSize="13"
-                               Foreground="{DynamicResource TextoColor}" />
-                </StackPanel>
-
-                <!-- Usuario -->
-                <Border Grid.Column="1"
-                        Background="{DynamicResource PanelName}"
-                        CornerRadius="50"
-                        MinWidth="300"
-                        Padding="8,8,22,8"
-                        Margin="0,0,5,0">
-                    <StackPanel Orientation="Horizontal" Spacing="12">
-                        <Border Width="40" Height="40"
-                                Background="#4A90D9"
-                                CornerRadius="20">
-                            <TextBlock Text="{Binding User.Iniciales}"
-                                       Foreground="White"
-                                       FontWeight="Bold"
-                                       FontSize="16"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"/>
-                        </Border>
-                        <StackPanel>
-                            <TextBlock Text="{Binding User.NombreCompleto}"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextoColor}"/>
-                            <TextBlock Text="{Binding User.Rol}"
-                                       FontSize="12"
-                                       Foreground="{DynamicResource Name}"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-            </Grid>
-        </Border>
-
-        <Grid Grid.Row="1" ColumnDefinitions="*, 280">
-
-            <!-- ============================================ -->
-            <!-- PANEL IZQUIERDO: MESAS                       -->
-            <!-- ============================================ -->
-            <DockPanel Grid.Column="0" Margin="1,1">
-
-                <!-- HEADER -->
-
-                <!-- ESTADÍSTICAS RÁPIDAS -->
-                <Border DockPanel.Dock="Top"
-                        Margin="10,0,10,12"
-                        Background="{DynamicResource FondoTarjeta}"
-                        CornerRadius="12"
-                        Padding="14,16"
-                        Effect="{StaticResource SombraSuave}">
-                    <StackPanel Orientation="Horizontal" Spacing="40">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="🟢" FontSize="18"/>
-                            <TextBlock Text="Ocupadas:" Foreground="#6C757D"/>
-                            <TextBlock Text="MesasOcupadas"
-                                       FontWeight="Bold"
-                                       Foreground="#2B8A3E"/>
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="🟡" FontSize="18"/>
-                            <TextBlock Text="Reservadas:" Foreground="#6C757D"/>
-                            <TextBlock Text="MesasReservadas"
-                                       FontWeight="Bold"
-                                       Foreground="#D68910"/>
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="⚪" FontSize="18"/>
-                            <TextBlock Text="Libres:" Foreground="#6C757D"/>
-                            <TextBlock Text=" MesasLibres"
-                                       FontWeight="Bold"
-                                       Foreground="#4A90D9"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- CONTENIDO DE MESAS -->
-                <Border DockPanel.Dock="Top"
-                        Margin="10,0,10,12"
-                        Background="{DynamicResource FondoTarjeta}"
-                        CornerRadius="12"
-                        Padding="10,20"
-                        Effect="{StaticResource SombraSuave}">
-                    <ContentControl Content="{Binding VistaActual}" Padding="3,3" />
-                </Border>
-
-            </DockPanel>
-
-            <!-- ============================================ -->
-            <!-- PANEL DERECHO: MENÚ LATERAL                 -->
-            <!-- ============================================ -->
-            <Border Grid.Column="1"
-                    Background="{DynamicResource FondoTarjeta}"
-                    CornerRadius="15"
-                    Margin="0,0,10,10"
-                    BorderThickness="1,0,0,0">
-
-                <Grid RowDefinitions="Auto, *, Auto" Margin="20,24,20,20" RowSpacing="10">
-
-                    <!-- ACCIONES -->
-                    <StackPanel Grid.Row="0" Spacing="12">
-                        <TextBlock Text="Panel de Control"
-                                   FontSize="18"
-                                   FontWeight="Bold"
-                                   Foreground="{DynamicResource TextoColor}"
-                                   Margin="0,0,0,8" />
-
-                        <TextBlock Text="⚡ ACCIONES"
-                                   FontSize="10"
-                                   FontWeight="Bold"
-                                   Foreground="{StaticResource TextoColor}"
-                                   LetterSpacing="1.5" />
-
-                        <!-- Nueva Orden -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-azul"
-                                Command="{Binding AbirNuevaOrdenCommand}"
-                                Height="48">
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-file-circle-plus"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Nueva Orden"
-                                           FontSize="14"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Unir Mesas -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-gris"
-                                Height="44"
-                                >
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-arrows-to-circle"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Unir Mesas"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Transferir Cuenta -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-gris"
-                                Height="44"
-                                >
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-rotate"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Transferir Cuenta"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Border Height="1" Background="#E8EAED" Margin="0,8"/>
-
-                        <!-- FILTROS -->
-                        <TextBlock Text="📊 FILTROS"
-                                   FontSize="10"
-                                   FontWeight="Bold"
-                                   Foreground="{StaticResource TextoColor}"
-                                   LetterSpacing="1.5" />
-
-                        <!-- Todas las Mesas -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-verde"
-                                Height="44"
-                                Command="{Binding ToggleTablesViewCommand}">
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-table-cells"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="{Binding ToggleButtonText}"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                    <!-- HERRAMIENTAS -->
-                    <StackPanel Grid.Row="1"
-                                VerticalAlignment="Bottom"
-                                Spacing="12">
-
-                        <Border Height="1" Background="#E8EAED"/>
-
-                        <TextBlock Text="🔧 HERRAMIENTAS"
-                                   FontSize="10"
-                                   FontWeight="Bold"
-                                   Foreground="{StaticResource TextoColor}"
-                                   LetterSpacing="1.5" />
-
-                        <!-- Corte de Caja -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-gris"
-                                Height="44"
-                                >
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-object-group"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Corte de Caja"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Administrar -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-gris"
-                                IsVisible="{Binding Administrar}"
-                                Height="44"
-                                Command="{Binding IrAdministrarCommand}">
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-gear"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Administrar"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Reportes -->
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-gris"
-                                Height="44"
-                                >
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-file-arrow-down"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="Reportes X/Z"
-                                           FontSize="13"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                    <!-- SALIR -->
-                    <StackPanel Grid.Row="2" Margin="0,16,0,0">
-                        <Border Height="2" Background="#E8EAED" Margin="0,0,0,12"/>
-
-                        <Button HorizontalAlignment="Stretch"
-                                Classes="btn-rojo"
-                                Height="48"
-                                Command="{Binding SalirCommand}">
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Spacing="10">
-                                <i:Icon Value="fa-solid fa-reply-all"
-                                        Width="16"
-                                        Height="16"/>
-                                <TextBlock Text="🚪 Salir del Sistema"
-                                           FontSize="14"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                </Grid>
-            </Border>
-
-
-        </Grid>
+    <Panel>
         <anim:LoadingAnimatedView
+            ZIndex="1"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
             IsVisible="{Binding Loading.IsLoading}"
             StatusText="{Binding Loading.StatusText}"/>
-    </Grid>
+
+        <Grid RowDefinitions="Auto,*"  ZIndex="0" Background="{DynamicResource FondoPrincipal}">
+            <Border Background="{DynamicResource FondoTarjeta}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="15"
+                    Margin="10">
+                <Grid Grid.Row="0"
+                      Margin="5"
+                      ColumnDefinitions="*, Auto">
+
+                    <!-- Título -->
+                    <StackPanel Grid.Column="0" Spacing="4">
+                        <TextBlock Text="{Binding ViewTitle}"
+                                   FontSize="26"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextoColor}" />
+                        <TextBlock Text="Selecciona una mesa para gestionar pedidos"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextoColor}" />
+                    </StackPanel>
+
+                    <!-- Usuario -->
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource PanelName}"
+                            CornerRadius="50"
+                            MinWidth="300"
+                            Padding="8,8,22,8"
+                            Margin="0,0,5,0">
+                            
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40"
+                                    Background="#4A90D9"
+                                    CornerRadius="20">
+                                <TextBlock Text="{Binding User.Iniciales}"
+                                           Foreground="White"
+                                           FontWeight="Bold"
+                                           FontSize="16"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="{Binding User.NombreCompleto}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextoColor}"/>
+                                <TextBlock Text="{Binding User.Rol}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource Name}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*, 280">
+
+                <!-- ============================================ -->
+                <!-- PANEL IZQUIERDO: MESAS                       -->
+                <!-- ============================================ -->
+                <DockPanel Grid.Column="0" Margin="1,1">
+
+                    <!-- HEADER -->
+
+                    <!-- ESTADÍSTICAS RÁPIDAS -->
+                    <Border DockPanel.Dock="Top"
+                            Margin="10,0,10,12"
+                            Background="{DynamicResource FondoTarjeta}"
+                            CornerRadius="12"
+                            Padding="14,16"
+                            Effect="{StaticResource SombraSuave}">
+                        <StackPanel Orientation="Horizontal" Spacing="40">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="🟢" FontSize="18"/>
+                                <TextBlock Text="Ocupadas:" Foreground="#6C757D"/>
+                                <TextBlock Text="MesasOcupadas"
+                                           FontWeight="Bold"
+                                           Foreground="#2B8A3E"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="🟡" FontSize="18"/>
+                                <TextBlock Text="Reservadas:" Foreground="#6C757D"/>
+                                <TextBlock Text="MesasReservadas"
+                                           FontWeight="Bold"
+                                           Foreground="#D68910"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="⚪" FontSize="18"/>
+                                <TextBlock Text="Libres:" Foreground="#6C757D"/>
+                                <TextBlock Text=" MesasLibres"
+                                           FontWeight="Bold"
+                                           Foreground="#4A90D9"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CONTENIDO DE MESAS -->
+                    <Border DockPanel.Dock="Top"
+                            Margin="10,0,10,12"
+                            Background="{DynamicResource FondoTarjeta}"
+                            CornerRadius="12"
+                            Padding="10,20"
+                            Effect="{StaticResource SombraSuave}">
+                        <ContentControl Content="{Binding VistaActual}" Padding="3,3" />
+                    </Border>
+
+                </DockPanel>
+
+                <!-- ============================================ -->
+                <!-- PANEL DERECHO: MENÚ LATERAL                 -->
+                <!-- ============================================ -->
+                <Border Grid.Column="1"
+                        Background="{DynamicResource FondoTarjeta}"
+                        CornerRadius="15"
+                        Margin="0,0,10,10"
+                        BorderThickness="1,0,0,0">
+
+                    <Grid RowDefinitions="Auto, *, Auto" Margin="20,24,20,20" RowSpacing="10">
+
+                        <!-- ACCIONES -->
+                        <StackPanel Grid.Row="0" Spacing="12">
+                            <TextBlock Text="Panel de Control"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextoColor}"
+                                       Margin="0,0,0,8" />
+
+                            <TextBlock Text="⚡ ACCIONES"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextoColor}"
+                                       LetterSpacing="1.5" />
+
+                            <!-- Nueva Orden -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-azul"
+                                    Command="{Binding AbirNuevaOrdenCommand}"
+                                    Height="48">
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+
+                                    <!-- Icomo  aqui -->
+
+
+
+                                    <TextBlock Text="Nueva Orden"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Unir Mesas -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-gris"
+                                    Height="44"
+                                    >
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+                                    <TextBlock Text="Unir Mesas"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Transferir Cuenta -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-gris"
+                                    Height="44"
+                                    >
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+
+                                    <TextBlock Text="Transferir Cuenta"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Border Height="1" Background="#E8EAED" Margin="0,8"/>
+
+                            <!-- FILTROS -->
+                            <TextBlock Text="📊 FILTROS"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextoColor}"
+                                       LetterSpacing="1.5" />
+
+                            <!-- Todas las Mesas -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-verde"
+                                    Height="44"
+                                    Command="{Binding ToggleTablesViewCommand}">
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+                                    <TextBlock Text="{Binding ToggleButtonText}"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- HERRAMIENTAS -->
+                        <StackPanel Grid.Row="1"
+                                    VerticalAlignment="Bottom"
+                                    Spacing="12">
+
+                            <Border Height="1" Background="#E8EAED"/>
+
+                            <TextBlock Text="🔧 HERRAMIENTAS"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextoColor}"
+                                       LetterSpacing="1.5" />
+
+                            <!-- Corte de Caja -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-gris"
+                                    Height="44"
+                                    >
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+
+                                    <TextBlock Text="Corte de Caja"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Administrar -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-gris"
+                                    IsVisible="{Binding Administrar}"
+                                    Height="44"
+                                    Command="{Binding IrAdministrarCommand}">
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+                                    <TextBlock Text="Administrar"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Reportes -->
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-gris"
+                                    Height="44"
+                                    >
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+                                    <TextBlock Text="Reportes X/Z"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- SALIR -->
+                        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                            <Border Height="2" Background="#E8EAED" Margin="0,0,0,12"/>
+
+                            <Button HorizontalAlignment="Stretch"
+                                    Classes="btn-rojo"
+                                    Height="48"
+                                    Command="{Binding SalirCommand}">
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10">
+                                    <TextBlock Text="🚪 Salir del Sistema"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Panel>
 </UserControl>

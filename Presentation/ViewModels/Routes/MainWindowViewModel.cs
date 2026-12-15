@@ -1,4 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System;
+using System.Diagnostics;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MiComanderaApp.Core.Infrastructure.SignalR;
 using MiComanderaApp.Core.Infrastructure.SignalR.Events;
 using MiComanderaApp.Interfaces;
@@ -21,15 +24,23 @@ public partial class MainWindowViewModel : ViewModelBase
         Loading = loading;
         _registrar = registrar;
         _signalR = signalR;
-        Navigation.NavigateTo<LoginViewModel>(); // se define el primer ViewModel que se mostrará al iniciar la aplicación
-        Initialize();
+        _ = Initialize();
     }
 
-    private async void Initialize()
+    private async Task Initialize()
     {
-
-        await _signalR.ConnectAsync();
-        _registrar.RegisterAll(_signalR);
+        Loading.Show("Conectando con el servidor...");
+        try
+        {
+            _registrar.RegisterAll(_signalR);
+            Navigation.NavigateTo<LoginViewModel>();
+            await _signalR.ConnectAsync();
+            Loading.Hide();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"SignalR connect failed: {ex}");
+        }
 
     }
 }

@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using MiComanderaApp.Core.Application.Request;
 using MiComanderaApp.Core.Domain.Models;
+using MiComanderaApp.Core.Infrastructure.Api;
+using MiComanderaApp.Models;
 
 namespace MiComanderaApp.Interfaces
 {
@@ -50,4 +52,11 @@ namespace MiComanderaApp.Interfaces
         Task<bool> CerrarAsync(CerrarVentaRequest request);
     }
 
+
+    public interface IEstadisticas
+    {
+        Task<EstadisticasDto?> GetDashboardStatsAsync();
+        Task<IEnumerable<ProductoEstadistica>> GetTopProductosVendidosAsync();
+        Task<IEnumerable<ProductoEstadistica>> GetTopProductosMenosVendidosAsync();
+    }
 }

@@ -13,6 +13,7 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Avalonia.Styling;
 
 namespace MiComanderaApp.ViewModels;
 
@@ -132,46 +133,15 @@ public partial class LoginViewModel : ViewModelBase
     [RelayCommand]
     private void ChangeTheme(string? theme)
     {
-        var app = Application.Current!;
-
-        ResourceInclude nuevoTema;
-
-        switch (theme)
+        if (Application.Current is { } app)
         {
-            case "Light":
-                // Cambiar al tema claro
-                nuevoTema = new ResourceInclude(new Uri("avares://MiComanderaApp"))
-                {
-                    Source = new Uri("avares://MiComanderaApp/Presentation/Styles/Themes/LigthTheme.axaml")
-                };
-                break;
-
-            case "Dark":
-                // Cambiar al tema oscuro
-                nuevoTema = new ResourceInclude(new Uri("avares://MiComanderaApp"))
-                {
-                    Source = new Uri("avares://MiComanderaApp/Presentation/Styles/Themes/DarkTheme.axaml")
-                };
-                break;
-
-            case "Blue":
-                // Cambiar al tema azul oscuro
-                nuevoTema = new ResourceInclude(new Uri("avares://MiComanderaApp"))
-                {
-                    Source = new Uri("avares://MiComanderaApp/Presentation/Styles/Themes/BlueTheme.axaml")
-                };
-                break;
-
-            default:
-                // Tema predeterminado
-                nuevoTema = new ResourceInclude(new Uri("avares://MiComanderaApp"))
-                {
-                    Source = new Uri("avares://MiComanderaApp/Presentation/Styles/Themes/LightTheme.axaml")
-                };
-                break;
+            app.RequestedThemeVariant = theme switch
+            {
+                "Dark" => ThemeVariant.Dark,
+                "Blue" => new ThemeVariant("Blue", ThemeVariant.Dark),
+                _ => ThemeVariant.Light
+            };
         }
-
-        app.Resources.MergedDictionaries[1] = nuevoTema;
 
     }
 

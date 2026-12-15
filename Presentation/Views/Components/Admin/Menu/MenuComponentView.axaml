@@ -9,9 +9,17 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="MiComanderaApp.Views.Components.Admin.MenuComponentView"
              x:DataType="vm:MenuComponentViewModel"
-             x:Name="Root">
+             x:Name="Root"
+             Container.Name="MenuContainer"
+             Container.Sizing="Width"
+             >
 
-  <Grid>
+  <UserControl.Styles>
+    <StyleInclude Source="avares://MiComanderaApp/Presentation/Views/Components/Admin/Menu/MenuStyle.axaml"/>
+  </UserControl.Styles>
+
+  <Panel>
+
     <anim:LoadingAnimatedView
       HorizontalAlignment="Stretch"
       VerticalAlignment="Stretch"
@@ -19,51 +27,46 @@
       StatusText="{Binding Loading.StatusText}"
       />
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" IsVisible="{Binding Loading.IsLoading, Converter={StaticResource InvertBoolConverter}}" Margin="24">
-      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20" IsVisible="{Binding Loading.IsLoading, Converter={StaticResource InvertBoolConverter}}">
+
+    <Grid RowDefinitions="Auto, Auto, *" IsVisible="{Binding Loading.IsLoading, Converter={StaticResource InvertBoolConverter}}" Classes="PanelMenu">
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20" >
         <TextBlock Grid.Column="0"
+                   Classes="TitleCaja"
                    Text="Configurador de Menú"
-                   Foreground="{DynamicResource TextoColor}"
-                   FontSize="20"
-                   FontWeight="SemiBold"
                    VerticalAlignment="Center"/>
 
-        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
-          <Button Padding="16,8"
+        <StackPanel Grid.Column="1" Classes="PanelOpciones">
+          <Button Classes="OptionBtn"
                   Background="{DynamicResource BotonAdd}"
-                  CornerRadius="6"
                   Command="{Binding NuevoProductoCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-plus" Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/>
+              <PathIcon Data="{DynamicResource Mas}" Classes="IconMas" />
               <TextBlock Text="Nuevo ítem" Foreground="{DynamicResource TextoColor}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
 
-          <Button Padding="16,8"
-                  CornerRadius="6"
+          <Button Classes="OptionBtn"
                   Command="{Binding GestionarCatalogoTerminosCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-fire" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-fire" Foreground="White" FontSize="12" VerticalAlignment="Center"/> -->
               <TextBlock Text="Términos" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
 
-          <Button Padding="16,8"
-                  CornerRadius="6"
+          <Button Classes="OptionBtn"
                   Command="{Binding GestionarCatalogoAcompanamientosCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-utensils" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-utensils" Foreground="White" FontSize="12" VerticalAlignment="Center"/> -->
               <TextBlock Text="Acompañamientos" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
 
-          <Button Padding="16,8"
-                  CornerRadius="6"
+          <Button Classes="OptionBtn"
                   Command="{Binding GestionarCatalogoObservacionesCommand}">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <i:Icon Value="fa-solid fa-eye" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
-                    <TextBlock Text="Observaciones" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                  </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <!-- <i:Icon Value="fa-solid fa-eye" Foreground="White" FontSize="12" VerticalAlignment="Center"/> -->
+              <TextBlock Text="Observaciones" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
           </Button>
         </StackPanel>
       </Grid>
@@ -107,12 +110,11 @@
         <Button Content="+"/>
       </StackPanel>
 
-      <Grid Grid.Row="2">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                      VerticalScrollBarVisibility="Auto">
+      <Grid Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="2">
 
           <ItemsControl ItemsSource="{Binding Products}"
-                        ItemTemplate="{StaticResource ShowProducts}">
+                        ItemTemplate="{StaticResource ShowProducts}" >
 
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
@@ -127,5 +129,5 @@
       </Grid>
     </Grid>
 
-  </Grid>
+  </Panel>
 </UserControl>

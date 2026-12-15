@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using ReactiveUI.Avalonia;
 using MiComanderaApp.Core.Domain.Interfaces;
 
 namespace MiComanderaApp.Presentation.Services
@@ -44,7 +45,7 @@ namespace MiComanderaApp.Presentation.Services
             _currentFocusedTextBox = null;
             FocusChanged?.Invoke(null);
         }
-        private void OnTextBoxGotFocus(object? sender, GotFocusEventArgs e)
+        private void OnTextBoxGotFocus(object? sender, FocusChangedEventArgs e)
         {
             if (sender is TextBox textBox)
             {
@@ -53,7 +54,7 @@ namespace MiComanderaApp.Presentation.Services
                 System.Diagnostics.Debug.WriteLine($"Foco en: {textBox.Name ?? "Sin nombre"}");
             }
         }
-        private void OnTextBoxLostFocus(object? sender, RoutedEventArgs e)
+        private void OnTextBoxLostFocus(object? sender, FocusChangedEventArgs e)
         {
             if (sender is TextBox textBox)
             {

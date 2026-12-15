@@ -28,7 +28,7 @@
                               ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,2.5*"
                               ColumnSpacing="6">
 
-                                <Button Grid.Column="0" i:Attached.Icon="fa-solid fa-chevron-down" Classes="KeypadBtn" Command="{Binding TabKeyCommand}"/>
+                                <Button Grid.Column="0"  Classes="KeypadBtn" Command="{Binding TabKeyCommand}"/>
                                 <Button Grid.Column="1" Content="1" Classes="KeypadBtn" Command="{Binding InsertKeyCommand}" CommandParameter="1"/>
                                 <Button Grid.Column="2" Content="2" Classes="KeypadBtn" Command="{Binding InsertKeyCommand}" CommandParameter="2"/>
                                 <Button Grid.Column="3" Content="3" Classes="KeypadBtn" Command="{Binding InsertKeyCommand}" CommandParameter="3"/>
@@ -135,8 +135,8 @@
 
                                 <Button Grid.Column="0" Content="Ctrl" Classes="KeypadBtn"/>
                                 <Button Grid.Column="1" Content="ESPACIO" Command="{Binding SpaceKeyCommand}" Classes="KeypadBtn"/>
-                                <Button Grid.Column="2" i:Attached.Icon="fa-solid fa-arrow-left" Command="{Binding MoverFocoIzquierdaCommand}" Classes="KeypadBtn"/>
-                                <Button Grid.Column="3" i:Attached.Icon="fa-solid fa-arrow-right" Command="{Binding MoverFocoDerechaCommand}" Classes="KeypadBtn"/>
+                                <Button Grid.Column="2"  Command="{Binding MoverFocoIzquierdaCommand}" Classes="KeypadBtn"/>
+                                <Button Grid.Column="3"  Command="{Binding MoverFocoDerechaCommand}" Classes="KeypadBtn"/>
                                 <Button Grid.Column="4" Content="NO" Command="{Binding InsertKeyCommand}" CommandParameter="NO" Classes="KeypadBtn"/>
                         </Grid>
                 </Grid>

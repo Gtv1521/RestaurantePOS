@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:i="https://github.com/projektanker/icons.avalonia"
+             xmlns:inventario="using:MiComanderaApp.Presentation.ViewModels.Components.Inventario"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:lvcLogic="using:LiveChartsCore.SkiaSharpView"
+             xmlns:vm="using:MiComanderaApp.ViewModels.Routes"
+             xmlns:models="using:MiComanderaApp.Models"
+             xmlns:vmTables="using:MiComanderaApp.ViewModels.Components.Admin"
+             xmlns:views="using:MiComanderaApp.Views.Components.Admin"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+             Background="{DynamicResource FondoPrincipal}"
+             x:Class="MiComanderaApp.Views.Routes.AdminDashboardView"
+             x:DataType="vm:AdminDashboardViewModel">
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="{x:Type vmTables:EstadisticasComponentViewModel}">
+      <views:EstadisticasComponentView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vmTables:MenuComponentViewModel}">
+      <views:MenuComponentView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vmTables:InventarioComponentViewModel}">
+      <views:InventarioComponentView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vmTables:ReportesComponentViewModel}">
+      <views:ReportesComponentView />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://MiComanderaApp/Presentation/Views/Routes/AdminDashboard/AdminDashboardStyle.axaml"/>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto, *" Container.Name="AdminDashboard" Container.Sizing="Width">
+
+    <Border Grid.Row="0" Background="{DynamicResource FondoTarjeta}" Classes="NavBar">
+      <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <TextBlock Text="RESTROPOS" Foreground="{DynamicResource TextoColor}" Classes="CardTitle" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" LetterSpacing="1"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Classes="BotonesContainer" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+          <Button Content="DASHBOARD" Classes.Active="{Binding IsInicio}" Classes="NavBtn"  Command="{Binding ChangeViewCommand}"  CommandParameter="Inicio"/>
+          <Button Content="CONFIGURAR MENÚ" Classes.Active="{Binding IsMenu}" Classes="NavBtn" Command="{Binding ChangeViewCommand}" CommandParameter="Menu" />
+          <Button Content="MESAS" Classes="NavBtn" Command="{Binding IrAMesasCommand}" />
+          <Button Content="REPORTES" Classes.Active="{Binding IsReportes}" Classes="NavBtn" Command="{Binding ChangeViewCommand}" CommandParameter="Reportes" />
+          <Button Content="EMPLEADOS" Classes="NavBtn" Command="{Binding ChangeViewCommand}" CommandParameter="Empleados" />
+          <Button Content="INVENTARIO" Classes.Active="{Binding IsInventario}" Classes="NavBtn" Command="{Binding ChangeViewCommand}" CommandParameter="Inventario" />
+          <Button Content="CONFIGURACIÓN" Classes="NavBtn" Command="{Binding IrAConfiguracionCommand}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="15" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right">
+            <TextBlock Text="{Binding User.NombreCompleto}" Foreground="{DynamicResource TextoColor}" FontWeight="SemiBold" Classes="Name" />
+            <TextBlock Text="{Binding User.Rol}" Foreground="{DynamicResource TextoColor}" Classes="Rol" HorizontalAlignment="Right"/>
+          </StackPanel>
+          <Button Foreground="{DynamicResource TextoColor}" Content="↪" FontSize="18" FontWeight="Bold" Cursor="Hand" CornerRadius="10" Command="{Binding SalirCommand}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1">
+      <ContentControl Grid.Row="1" Content="{Binding VistaActual}" />
+    </Grid>
+  </Grid>
+</UserControl>

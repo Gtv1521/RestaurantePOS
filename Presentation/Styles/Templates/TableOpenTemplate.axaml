@@ -1,8 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:i="https://github.com/projektanker/icons.avalonia"
                     xmlns:viewmodels="using:MiComanderaApp.ViewModels">
-
+                    
+                    <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
     <DataTemplate x:Key="Tables" DataType="{x:Type viewmodels:TableViewModel}">
 
         <!-- TARJETA DE MESA -->
@@ -54,7 +54,6 @@
                             IsVisible="True"
                             />
                     <Button Classes="MesaActionButton"
-                            i:Attached.Icon="fa-solid fa-plus"
                             IsVisible="True"
                             />
                 </StackPanel>

@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:admin="using:MiComanderaApp.Presentation.ViewModels.Components.Admin"
-                    xmlns:i="https://github.com/projektanker/icons.avalonia">
+                    >
+                    <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
         <DataTemplate x:Key="ShowUsers" DataType="{x:Type admin:UserViewModel}">
                 <Border Background="{DynamicResource FondoModal}"
@@ -116,10 +117,10 @@
                                                                     Orientation="Horizontal"
                                                                     Spacing="4"
                                                                     Margin="0,0,15,0">
-                                                                <i:Icon Value="fa-solid fa-phone"
+                                                                <!-- <i:Icon Value="fa-solid fa-phone"
                                                                         Foreground="{DynamicResource TextoColor}"
                                                                         FontSize="12"
-                                                                        VerticalAlignment="Center"/>
+                                                                        VerticalAlignment="Center"/> -->
                                                                 <TextBlock Text="{Binding Email}"
                                                                            Foreground="{DynamicResource TextoColor}"
                                                                            FontSize="12"/>
@@ -129,10 +130,10 @@
                                                         <StackPanel Grid.Column="1"
                                                                     Orientation="Horizontal"
                                                                     Spacing="4">
-                                                                <i:Icon Value="fa-solid fa-calendar"
-                                                                        Foreground="{DynamicResource TextoColor}"
-                                                                        FontSize="12"
-                                                                        VerticalAlignment="Center"/>
+                                                                        <!-- <i:Icon Value="fa-solid fa-calendar"
+                                                                                Foreground="{DynamicResource TextoColor}"
+                                                                                FontSize="12"
+                                                                                VerticalAlignment="Center"/> -->
                                                                 <TextBlock Text="{Binding FechaCreacion, StringFormat='dd/MM/yyyy'}"
                                                                            Foreground="{DynamicResource TextoColor}"
                                                                            FontSize="12"/>

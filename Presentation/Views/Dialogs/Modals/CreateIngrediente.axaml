@@ -150,7 +150,7 @@
                                 IsVisible="{Binding BotonTeclado}"
                                 >
                                 <StackPanel>
-                                        <Button i:Attached.Icon="fa-solid fa-chevron-up" Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
+                                        <Button Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
                                 </StackPanel>
                         </Border>
 

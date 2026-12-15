@@ -1,0 +1,126 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" >
+
+    <Style Selector="Border.DashboardCard">
+        <Setter Property="Background" Value="{DynamicResource FondoTarjeta}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Border.NavBar">
+        <Setter Property="Height" Value="60"/>
+        <Setter Property="Padding" Value="20,0"/>
+    </Style>
+
+    <Style Selector="TextBlock.CardTitle">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoColor}" />
+    </Style>
+
+
+    <Style Selector="TextBlock.Name">
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style Selector="TextBlock.Rol">
+        <Setter Property="FontSize" Value="11" />
+    </Style>
+
+    <Style Selector="Button.NavBtn">
+        <Setter Property="Background" Value="#1A202C"/>
+        <Setter Property="Foreground" Value="{DynamicResource Subtitle}"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.NavBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PosOrangeHover}"/>
+    </Style>
+    <Style Selector="Button.NavBtn:pressed">
+        <Setter Property="Background" Value="{StaticResource PosOrangePressed}"/>
+    </Style>
+
+    <Style Selector="Button.NavBtn.Active">
+        <Setter Property="Background" Value="#32221A"/>
+        <Setter Property="Foreground" Value="#E06A28"/>
+        <Setter Property="BorderBrush" Value="#E06A28"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <Style Selector="StackPanel.BotonesContainer">
+        <Setter Property="Spacing" Value="9"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+
+    <Style Selector="TextBlock.CardTitle">
+        <Setter Property="FontSize" Value="18"/>
+    </Style>
+
+    <!-- Vista Tablet -->
+    <ContainerQuery Name="AdminDashboard" Query="max-width:1300">
+        <Style Selector="Button.NavBtn">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+
+        <Style Selector="TextBlock.CardTitle">
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style Selector="StackPanel.BotonesContainer">
+            <Setter Property="Spacing" Value="2"/>
+        </Style>
+
+        <Style Selector="Border.NavBar">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Padding" Value="14,0"/>
+        </Style>
+
+        <Style Selector="TextBlock.Name">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style Selector="TextBlock.Rol">
+            <Setter Property="FontSize" Value="9" />
+        </Style>
+
+    </ContainerQuery>
+
+
+    <!-- Vista Celular -->
+    <ContainerQuery Name="AdminDashboard" Query="max-width:1000">
+        <Style Selector="Button.NavBtn">
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="Padding" Value="6,6"/>
+        </Style>
+
+        <Style Selector="StackPanel.BotonesContainer">
+            <Setter Property="Spacing" Value="1"/>
+        </Style>
+
+        <Style Selector="TextBlock.CardTitle">
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style Selector="Border.NavBar">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="2,0"/>
+        </Style>
+
+        <Style Selector="TextBlock.Name">
+            <Setter Property="FontSize" Value="9" />
+        </Style>
+
+        <Style Selector="TextBlock.Rol">
+            <Setter Property="FontSize" Value="7" />
+        </Style>
+
+    </ContainerQuery>
+</Styles>

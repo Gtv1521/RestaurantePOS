@@ -1,0 +1,199 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:lvcLogic="using:LiveChartsCore.SkiaSharpView"
+             xmlns:vm="using:MiComanderaApp.ViewModels.Components.Admin"
+             xmlns:models="using:MiComanderaApp.Models"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MiComanderaApp.Views.Components.Admin.EstadisticasComponentView"
+             x:DataType="vm:EstadisticasComponentViewModel"
+             Container.Name="EstadisticasContainer"
+             Container.Sizing="Width"
+             >
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://MiComanderaApp/Presentation/Views/Components/Admin/Estadisticas/EstadisticasStyle.axaml"/>
+  </UserControl.Styles>
+
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,Auto,*" Classes="CardBody">
+
+      <ItemsControl ItemsSource="{Binding SalesCards}"
+                    HorizontalAlignment="Stretch"
+                    Margin="0,0,-10,5">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Rows="1" HorizontalAlignment="Stretch"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:SalesCardModel">
+            <Border Classes="Card"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Margin="0,0,10,0">
+              <StackPanel Spacing="2" HorizontalAlignment="Stretch">
+                <TextBlock Text="{Binding Title}"
+                           Classes="CardTitle"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <TextBlock Text="{Binding Amount}"
+                           Foreground="{DynamicResource Subtitle}"
+                           Classes="Subtitle"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{Binding PercentageText}"
+                           Foreground="#34A853"
+                           Classes="Porcentaje"
+                           HorizontalAlignment="Center"/>
+
+                <lvc:CartesianChart Classes="Grafica"
+                                    Series="{Binding ChartSeries}"
+                                    >
+                  <lvc:CartesianChart.XAxes>
+                    <lvcLogic:Axis IsVisible="False" />
+                  </lvc:CartesianChart.XAxes>
+                  <lvc:CartesianChart.YAxes>
+                    <lvcLogic:Axis IsVisible="False" />
+                  </lvc:CartesianChart.YAxes>
+                </lvc:CartesianChart>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Grid.Row="1" Classes="Card">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="5" Margin="0,0,0,10">
+
+            <PathIcon Data="{DynamicResource ListEstadistica}" Classes="Icono" Foreground="Orange" />
+            <TextBlock Text="Rendimiento de Meseros" Classes="PanelTitle" />
+            <TextBlock Text="—  por volumen de ventas" Classes="Complemento" VerticalAlignment="Bottom"/>
+          </StackPanel>
+
+          <ItemsControl Grid.Row="1" ItemsSource="{Binding WaitersPerformance}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="1"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:WaiterPerformanceModel">
+                <Grid ColumnDefinitions="130,Auto,*">
+
+                  <TextBlock Grid.Column="0"
+                             Text="{Binding Name}"
+                             Foreground="{DynamicResource TextoColor}"
+                             VerticalAlignment="Center"
+                             FontWeight="SemiBold"/>
+
+                  <Border Grid.Column="1"
+                          Width="1"
+                          Background="#222A35"
+                          Margin="10,2,20,2"
+                          Height="16"
+                          VerticalAlignment="Center"/>
+
+                  <ProgressBar Grid.Column="2"
+                               Value="{Binding Percentage}"
+                               Height="8"
+                               Background="Transparent"
+                               Foreground="{DynamicResource Estadistica}"
+                               CornerRadius="3"
+                               VerticalAlignment="Center"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="2" ColumnDefinitions="*,*" Classes="CajaMasMenos" >
+
+        <Border Grid.Column="0" Classes="Card">
+          <Grid RowDefinitions="Auto,Auto,Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource ChartLineIcon}" Classes="Icono" Foreground="Blue" />
+              <TextBlock Text="Top 10 Más Vendidos" Classes="PanelTitle"/>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="Con margen de ganancia real" Classes="Complemento" Margin="0,4,0,15"/>
+
+            <Grid Grid.Row="2" ColumnDefinitions="40,*,70,80" Margin="0,5">
+              <TextBlock Grid.Column="0" Text="#" Foreground="{DynamicResource TextoColor}" FontSize="11" FontWeight="Bold"/>
+              <TextBlock Grid.Column="1" Text="PRODUCTO" Foreground="{DynamicResource TextoColor}" FontSize="11" FontWeight="Bold"/>
+              <TextBlock Grid.Column="2" Text="VEND." Foreground="{DynamicResource TextoColor}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+              <TextBlock Grid.Column="3" Text="MARGEN" Foreground="{DynamicResource TextoColor}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <ItemsControl Grid.Row="3" ItemsSource="{Binding ProductosMasVendidos}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="0"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:ProductoEstadistica">
+                  <Grid ColumnDefinitions="40,*,70,80" Margin="0,5">
+                    <TextBlock Grid.Column="0" Text="{Binding Posicion}" Foreground="{DynamicResource TextoBrush}" FontSize="12" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="1" Spacing="0">
+                      <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TextoBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                      <TextBlock Text="{Binding Categoria}" Foreground="{DynamicResource TextoColor}" FontSize="10" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding TotalVendido}" Foreground="{DynamicResource TextoBrush}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="{Binding PorcentajeDelTotal, StringFormat='{}{0:F1}%'}" Foreground="#34A853" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Classes="Card">
+          <Grid RowDefinitions="Auto,Auto,Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+
+              <PathIcon Data="{StaticResource ChartLineIcon}" Classes="Icono" Foreground="Red" />
+              <TextBlock Text="Menos Vendidos / Estancados" Classes="PanelTitle"/>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="Candidatos para revisión de menú" Classes="Complemento" Margin="0,4,0,15"/>
+
+            <Grid Grid.Row="2" ColumnDefinitions="40,*,70,80" Margin="0,5">
+              <TextBlock Grid.Column="0" Text="#" Classes="TitleTable" FontWeight="Bold"/>
+              <TextBlock Grid.Column="1" Text="PRODUCTO" Classes="TitleTable" FontWeight="Bold"/>
+              <TextBlock Grid.Column="2" Text="VEND." Classes="TitleTable" HorizontalAlignment="Right"/>
+              <TextBlock Grid.Column="3" Text="MARGEN" Classes="TitleTable" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <ItemsControl Grid.Row="3" ItemsSource="{Binding ProductosMenosVendidos}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="0"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:ProductoEstadistica">
+                  <Grid ColumnDefinitions="40,*,70,80" Margin="0,5">
+                    <TextBlock Grid.Column="0" Text="{Binding Posicion}" Classes="Texto"/>
+                    <StackPanel Grid.Column="1" Spacing="0">
+                      <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TextoBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                      <TextBlock Text="{Binding Categoria}" Foreground="{DynamicResource TextoColor}" FontSize="10" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding TotalVendido}" Foreground="{DynamicResource TextoBrush}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="{Binding PorcentajeDelTotal, StringFormat='{}{0:F1}%'}" Foreground="#EA4335" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

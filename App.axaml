@@ -2,7 +2,9 @@
              xmlns:converters="using:MiComanderaApp.Presentation.Converters"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:MiComanderaApp.Services.Routing"
+             xmlns:themes="using:MiComanderaApp.Presentation.Styles.Themes"
              xmlns:vm="using:MiComanderaApp.ViewModels"
+             RequestedThemeVariant="Dark"
              x:Class="MiComanderaApp.App">
 
     <Application.Resources>
@@ -10,9 +12,32 @@
             <converters:ZeroToBooleanConverter x:Key="ZeroToBooleanConverter"/>
             <converters:GreaterThanZeroToBooleanConverter x:Key="GreaterThanZeroToBooleanConverter"/>
             <converters:InvertBoolConverter x:Key="InvertBoolConverter" />
-            <ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.ThemeDictionaries>
                 <!-- colores temas -->
-                <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/Themes/DarkTheme.axaml"/>
+                <ResourceDictionary x:Key="Dark">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/Themes/DarkTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Light">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/Themes/LigthTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static themes:MyThemeVariants.Blue}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/Themes/BlueTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!-- iconos -->
+                <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/Icons/Iconos.axaml" />
 
                 <!-- recursos Plantillas -->
                 <ResourceInclude Source="avares://MiComanderaApp/Presentation/Styles/DataTemplates.axaml" />

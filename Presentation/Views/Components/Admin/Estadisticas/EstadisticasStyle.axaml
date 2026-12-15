@@ -1,0 +1,158 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+        >
+
+    <!-- Styles For Desktop -->
+    <Style Selector="Border.Card">
+        <Setter Property="Background" Value="{DynamicResource FondoTarjeta}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Grid.CardBody">
+        <Setter Property="Margin"  Value="20"/>
+        <Setter Property="RowSpacing" Value="10"/>
+    </Style>
+
+    <Style Selector="TextBlock.Subtitle">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <Style Selector="TextBlock.Porcentaje">
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style Selector="lvc|CartesianChart.Grafica">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Margin" Value="0,10,0,0"/>
+    </Style>
+
+    <Style Selector="Grid.CajaMasMenos">
+        <Setter Property="ColumnSpacing" Value="10"/>
+    </Style>
+
+    <Style Selector="Path.Icono">
+        <Setter Property="Width" Value="20"/>
+        <Setter Property="Height" Value="20"/>
+    </Style>
+
+    <Style Selector="TextBlock.PanelTitle">
+        <Setter Property="Foreground" Value="{DynamicResource TextoColor}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style Selector="TextBlock.Complemento">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoColor}"/>
+    </Style>
+
+    <Style Selector="TextBlock.Texto">
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoColor}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="TextBlock.TitleTable">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoColor}"/>
+    </Style>
+
+    <!-- Styles For Medium Screens -->
+    <ContainerQuery Name="EstadisticasContainer" Query="max-width:1300">
+
+        <Style Selector="Border.Card">
+            <Setter Property="Padding" Value="15" />
+        </Style>
+
+        <Style Selector="Grid.CardBody">
+            <Setter Property="Margin"  Value="14"/>
+            <Setter Property="RowSpacing" Value="7"/>
+        </Style>
+
+        <Style Selector="TextBlock.CardTitle">
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+
+        <Style Selector="TextBlock.Subtitle">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style Selector="TextBlock.Porcentaje">
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+        <Style Selector="lvc|CartesianChart.Grafica">
+            <Setter Property="Height" Value="30"/>
+        </Style>
+
+        <Style Selector="Grid.CajaMasMenos">
+            <Setter Property="ColumnSpacing" Value="7"/>
+        </Style>
+
+        <Style Selector="PathIcon.Icono">
+            <Setter Property="Width" Value="15"/>
+            <Setter Property="Height" Value="15"/>
+        </Style>
+
+        <Style Selector="TextBlock.PanelTitle">
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="TextBlock.Complemento">
+            <Setter Property="FontSize" Value="10"/>
+        </Style>
+
+    </ContainerQuery>
+
+    <!-- styles for different screen sizes  -->
+    <ContainerQuery Name="EstadisticasContainer" Query="max-width:1000">
+        <Style Selector="Border.Card">
+            <Setter Property="Padding" Value="10" />
+        </Style>
+
+        <Style Selector="Grid.CardBody">
+            <Setter Property="Margin"  Value="7"/>
+            <Setter Property="RowSpacing" Value="3"/>
+        </Style>
+        <Style Selector="TextBlock.CardTitle">
+            <Setter Property="FontSize" Value="9"/>
+        </Style>
+        <Style Selector="TextBlock.Subtitle">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style Selector="TextBlock.Porcentaje">
+            <Setter Property="FontSize" Value="9"/>
+        </Style>
+
+        <Style Selector="lvc|CartesianChart.Grafica">
+            <Setter Property="Height" Value="15"/>
+        </Style>
+
+        <Style Selector="Grid.CajaMasMenos">
+            <Setter Property="ColumnSpacing" Value="4"/>
+        </Style>
+
+        <Style Selector="PathIcon.Icono">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Height" Value="10"/>
+        </Style>
+
+        <Style Selector="TextBlock.PanelTitle">
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+        <Style Selector="TextBlock.Complemento">
+            <Setter Property="FontSize" Value="8"/>
+        </Style>
+    </ContainerQuery>
+
+</Styles>

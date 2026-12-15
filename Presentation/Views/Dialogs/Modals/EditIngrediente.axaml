@@ -2,7 +2,6 @@
         xmlns:b="using:MiComanderaApp.Presentation.Services"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
         xmlns:vm="using:MiComanderaApp.ViewModels.Dialogs.Modals"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:in="using:Avalonia.Xaml.Interactivity"
@@ -17,6 +16,7 @@
         WindowState="Maximized"
         x:Name="Root"
         >
+        <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
 
         <Grid RowDefinitions="*, *">
@@ -172,7 +172,7 @@
                                 IsVisible="{Binding BotonTeclado}"
                                 >
                                 <StackPanel>
-                                        <Button i:Attached.Icon="fa-solid fa-chevron-up" Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
+                                        <Button Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
                                 </StackPanel>
                         </Border>
 

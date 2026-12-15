@@ -1,7 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
         xmlns:vm="using:MiComanderaApp.ViewModels.Dialogs.Modals"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
@@ -14,6 +13,7 @@
         x:DataType="vm:PrintPreviewDialogViewModel"
         WindowState="Maximized"
         x:Name="Root">
+        <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
   <Grid>
     <Border Padding="25"

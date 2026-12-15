@@ -17,7 +17,7 @@ namespace MiComanderaApp.Presentation.Services
         {
             base.OnAttached();
 
-            _focusService = Program.AppHost?.Services.GetService<IFocusService>();
+            // _focusService = Program.AppHost?.Services.GetService<IFocusService>();
 
             if (_focusService != null)
             {

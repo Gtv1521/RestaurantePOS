@@ -98,7 +98,7 @@ namespace MiComanderaApp.Presentation.Services
             };
 
             // Make the window chrome-less and transparent like other modal windows in the app
-            window.SystemDecorations = SystemDecorations.None;
+            window.WindowDecorations = WindowDecorations.None;
             window.Background = Avalonia.Media.Brushes.Transparent;
             window.ShowInTaskbar = false;
             window.SizeToContent = SizeToContent.WidthAndHeight;

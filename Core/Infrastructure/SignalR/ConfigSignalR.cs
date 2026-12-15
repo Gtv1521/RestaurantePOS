@@ -53,7 +53,7 @@ public class SignalRService
 
     public async Task ConnectAsync()
     {
-        if (!IsConnected)
+        if (!IsConnected) 
         {
             await _connection.StartAsync();
             Connected?.Invoke();

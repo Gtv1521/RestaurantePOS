@@ -1,7 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
         xmlns:vm="using:MiComanderaApp.ViewModels.Dialogs.Modals"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -14,6 +13,7 @@
         x:DataType="vm:AutorizacionPinDialogViewModel"
         WindowState="Maximized"
         x:Name="Root">
+        <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
   <Grid RowDefinitions="*">
     <Border Grid.Row="0"
@@ -83,9 +83,9 @@
               <Button Grid.Row="2" Grid.Column="1" Content="8" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="8"/>
               <Button Grid.Row="2" Grid.Column="2" Content="9" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="9"/>
 
-              <Button Grid.Row="3" Grid.Column="0" Classes="KeypadBtn" Command="{Binding DeleteDigitCommand}" i:Attached.Icon="fa-solid fa-delete-left" />
+              <Button Grid.Row="3" Grid.Column="0" Classes="KeypadBtn" Command="{Binding DeleteDigitCommand}" />
               <Button Grid.Row="3" Grid.Column="1" Content="0" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="0"/>
-              <Button Grid.Row="3" Grid.Column="2" Classes="KeypadBtn" Background="{DynamicResource SaveBotton}" Foreground="{DynamicResource TextBotton}" Command="{Binding VerificarCommand}" i:Attached.Icon="fa-solid fa-arrow-right"/>
+              <Button Grid.Row="3" Grid.Column="2" Classes="KeypadBtn" Background="{DynamicResource SaveBotton}" Foreground="{DynamicResource TextBotton}" Command="{Binding VerificarCommand}" />
             </Grid>
 
             <TextBlock Text="{Binding Error}"

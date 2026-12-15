@@ -1,0 +1,148 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:i="https://github.com/projektanker/icons.avalonia"
+             xmlns:vm="using:MiComanderaApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="600"
+             x:Class="MiComanderaApp.Views.LoginView"
+             x:DataType="vm:LoginViewModel"
+             Focusable="True"
+             Background="{DynamicResource FondoPrincipal}"
+             FontFamily="Segoe UI, Roboto, sans-serif">
+
+    <UserControl.Styles>
+        <StyleInclude Source="avares://MiComanderaApp/Presentation/Views/Routes/Login/LoginStyle.axaml"/>
+    </UserControl.Styles>
+
+    <Design.DataContext>
+        <vm:LoginViewModel/>
+    </Design.DataContext>
+
+    <Panel Container.Name="login" Container.Sizing="Width">
+        <Grid ColumnDefinitions="*, *">
+
+            <Grid Grid.Column="0" RowDefinitions="2*, Auto, 2*" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+                <Grid Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <Ellipse Width="24" Height="24" Stroke="#E65100" StrokeThickness="2.5" HorizontalAlignment="Center"/>
+                        <TextBlock Text="RESTROPOS" Foreground="{DynamicResource TextoColor}" LetterSpacing="4" FontSize="13" Margin="0,10,0,0" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal" Margin="25, 2">
+                    <TextBlock Text="{Binding Horas}" Classes="Hora" Foreground="{DynamicResource TextoColor}" FontWeight="Bold"/>
+                    <TextBlock Text=":" Classes="Hora" Foreground="#E65100" FontWeight="Bold" Margin="6,0"/>
+                    <TextBlock Text="{Binding Minutos}" Classes="Hora" Foreground="{DynamicResource TextoColor}" FontWeight="Bold"/>
+                    <TextBlock Text=":" Classes="Hora" Foreground="#E65100" FontWeight="Bold" Margin="6,0"/>
+                    <TextBlock Text="{Binding Segundos}" Classes="Hora" Foreground="#D0A1B0C1" FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <TextBlock Text="{Binding FechaActual}" Foreground="#718096" Classes="Date" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Medium"/>
+
+                    <Border Background="White" Classes="Status">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse Width="14"
+                                     Height="14"
+                                     Fill="{Binding Color}"
+                                     VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Connection}" Foreground="Black" Classes="NameStatus" FontWeight="Medium" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto, 5*, Auto">
+                <Grid Grid.Row="0">
+                    <Border
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Classes="PanelTheme"
+                        >
+
+                        <StackPanel Orientation="Horizontal" Classes="PanelBtn">
+
+                            <!-- Tema Claro -->
+                            <Button Classes="ThemeBtn"
+                                    Background="White"
+                                    BorderBrush="#473D3D"
+                                    Command="{Binding ChangeThemeCommand}"
+                                    CommandParameter="Light"/>
+
+                            <!-- Tema Oscuro -->
+                            <Button Classes="ThemeBtn"
+                                    Background="#2D3748"
+                                    BorderBrush="#4A5568"
+                                    Command="{Binding ChangeThemeCommand}"
+                                    CommandParameter="Dark"/>
+
+                            <!-- Tema Azul Oscuro -->
+                            <Button Classes="ThemeBtn"
+                                    Background="#1E3A5F"
+                                    BorderBrush="#2C5282"
+                                    Command="{Binding ChangeThemeCommand}"
+                                    CommandParameter="Blue"/>
+
+                        </StackPanel>
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="1" RowDefinitions="3*, 1*, 5*, 0.5*, 0.5*" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+
+                    <StackPanel Grid.Row="0" Classes="panel" VerticalAlignment="Bottom" HorizontalAlignment="Stretch">
+                        <Border Background="#FBE9E7" Classes="expressIcon" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                            <TextBlock Classes="Icono" Text="🔐" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </Border>
+                        <TextBlock Classes="title" Text="Acceso Express" Foreground="{DynamicResource TextoColor}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        <TextBlock Classes="title" Text="Ingresa tu PIN de 4 dígitos" Foreground="#718096" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                        <TextBox Classes="PinCode" Text="{Binding PinCode}" VerticalAlignment="Center" HorizontalAlignment="Center" PasswordChar="●" IsReadOnly="True" Focusable="True"
+                                 Foreground="{DynamicResource TextoColor}" LetterSpacing="14" Background="Transparent" BorderBrush="Transparent"
+                                 BorderThickness="0" TextBlock.TextAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Grid Classes="keypad" ColumnDefinitions="*, *, *" RowDefinitions="*, *, *, *" HorizontalAlignment="Stretch">
+
+                            <Button Grid.Row="0" Grid.Column="0" Content="1" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="1"/>
+                            <Button Grid.Row="0" Grid.Column="1" Content="2" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="2"/>
+                            <Button Grid.Row="0" Grid.Column="2" Content="3" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="3"/>
+
+                            <Button Grid.Row="1" Grid.Column="0" Content="4" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="4"/>
+                            <Button Grid.Row="1" Grid.Column="1" Content="5" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="5"/>
+                            <Button Grid.Row="1" Grid.Column="2" Content="6" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="6"/>
+
+                            <Button Grid.Row="2" Grid.Column="0" Content="7" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="7"/>
+                            <Button Grid.Row="2" Grid.Column="1" Content="8" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="8"/>
+                            <Button Grid.Row="2" Grid.Column="2" Content="9" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="9"/>
+
+                            <Button Grid.Row="3" Grid.Column="0" Content="⌫" Classes="KeypadBtn" Command="{Binding DeleteDigitCommand}" />
+                            <Button Grid.Row="3" Grid.Column="1" Content="0" Classes="KeypadBtn" Command="{Binding AddDigitCommand}" CommandParameter="0"/>
+
+                            <Button Grid.Row="3" Grid.Column="2" Content="➔" Classes="KeypadBtn" Background="{DynamicResource SaveBotton}" Foreground="{DynamicResource TextBotton}" Command="{Binding LoginCommand}" />
+                        </Grid>
+                    </Grid>
+
+
+                    <TextBlock Grid.Row="3" Classes="title" Text="{Binding ErrorMessage}" Foreground="#D32F2F" FontWeight="Medium"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                    <TextBlock Classes="title" Grid.Row="4" Text="La sesión se cerrará automáticamente tras 5 min. de inactividad."
+                               Foreground="#A0AEC0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+
+                <Button Grid.Row="2" Classes="HelpBtn" HorizontalAlignment="Right" VerticalAlignment="Bottom" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" >
+                    <TextBlock Text="?" Foreground="White" Classes="TextoHelp" />
+                </Button>
+
+            </Grid>
+
+        </Grid>
+    </Panel>
+
+</UserControl>

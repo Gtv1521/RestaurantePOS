@@ -1,0 +1,77 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+
+
+    <Style Selector="Border.Logo">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="80" />
+        <!-- <Setter Property="CornerRadius" Value="55" /> -->
+    </Style>
+
+    <Style Selector="TextBlock.Title">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="Margin" Value="0,14,0,0" />
+        <Setter Property="FontFamily" Value="Georgia, 'Times New Roman', serif" />
+        <Setter Property="FontStyle" Value="Italic" />
+    </Style>
+
+    <Style Selector="Canvas.Caja">
+        <Setter Property="Width" Value="240" />
+        <Setter Property="Height" Value="240" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+
+    </Style>
+
+    <Style Selector="Ellipse.Base">
+        <Setter Property="Width" Value="170" />
+        <Setter Property="Height" Value="170" />
+    </Style>
+
+
+    <!-- Teléfono tablet  -->
+    <ContainerQuery Name="Animation" Query="max-width:1300">
+        <Style Selector="Border.Logo">
+            <Setter Property="Width" Value="50" />
+            <Setter Property="Height" Value="50" />
+            <!-- <Setter Property="CornerRadius" Value="55" /> -->
+        </Style>
+        <Style Selector="TextBlock.Title">
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style Selector="Canvas.Caja">
+            <Setter Property="Width" Value="200" />
+            <Setter Property="Height" Value="200" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+
+        </Style>
+
+        <Style Selector="Ellipse.Base">
+            <Setter Property="Width" Value="130" />
+            <Setter Property="Height" Value="130" />
+        </Style>
+    </ContainerQuery>
+
+
+    <!-- Vista de telefonos  -->
+    <ContainerQuery Name="Animation" Query="max-width:1000">
+        <Style Selector="Border.Logo">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+        </Style>
+
+        <Style Selector="Canvas.Caja">
+            <Setter Property="Width" Value="170" />
+            <Setter Property="Height" Value="170" />
+            <Setter Property="Margin" Value="0,5,0,0" />
+
+        </Style>
+
+        <Style Selector="Ellipse.Base">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="100" />
+        </Style>
+    </ContainerQuery>
+
+</Styles>

@@ -2,7 +2,6 @@
         xmlns:b="using:MiComanderaApp.Presentation.Services"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
         xmlns:vm="using:MiComanderaApp.ViewModels.Dialogs.Modals"
         xmlns:models="using:RestaurantePOS.Core.Domain.Models"
         xmlns:domainModels="using:MiComanderaApp.Core.Domain.Models"
@@ -19,6 +18,7 @@
         x:DataType="vm:RecipeEditorViewModel"
         WindowState="Maximized"
         >
+        <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
 
         <Grid RowDefinitions="*, *">
@@ -62,7 +62,7 @@
                                                                                                 <TextBlock Grid.Column="2" Text="{Binding UnitOfMeasure}" VerticalAlignment="Center" Foreground="{DynamicResource TextoColor}" Opacity="0.7" Margin="10,0"/>
                                                                                                 <Button Grid.Column="3" Command="{Binding #root.DataContext.RemoveIngredientCommand}" CommandParameter="{Binding}"
                                                                                                           Background="Transparent" BorderThickness="0" Padding="6" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                                                                        <i:Icon Value="fa-solid fa-trash" Foreground="#E06A28" FontSize="14"/>
+                                                                                                        <!-- <i:Icon Value="fa-solid fa-trash" Foreground="#E06A28" FontSize="14"/> -->
                                                                                                 </Button>
                                                                                         </Grid>
                                                                                 </Border>
@@ -130,7 +130,7 @@
                                 IsVisible="{Binding BotonTeclado}"
                                 >
                                 <StackPanel>
-                                        <Button i:Attached.Icon="fa-solid fa-chevron-up" Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
+                                        <Button Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
                                 </StackPanel>
                         </Border>
 

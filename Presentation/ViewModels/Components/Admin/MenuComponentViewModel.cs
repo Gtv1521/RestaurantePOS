@@ -98,10 +98,9 @@ public partial class MenuComponentViewModel : ViewModelBase
         _deleteProductUseCase = deleteProductUseCase;
         _productEvents = productEvents;
         Loading = loading;
-        _ = LoadProducts();
-        _ = CargeCategorias();
         _productEvents.ProductCreated += OnProductCreated;
         _factory = factory;
+        _ = InitApp();
     }
 
     private void OnProductCreated(ProductoModel producto)
@@ -109,12 +108,29 @@ public partial class MenuComponentViewModel : ViewModelBase
         Products.Add(producto);
     }
 
+    private async Task InitApp()
+    {
+        try
+        {
+            Loading.Show("Cargando menú...");
+            // await Task.Delay(3000);
+            await LoadProducts();
+            await CargeCategorias();
+            Loading.Hide();
+        }
+        catch (System.Exception ex)
+        {
+            Loading.Hide();
+            System.Console.WriteLine(ex.Message);
+            throw;
+        }
+    }
+
     [RelayCommand]
     private async Task LoadProducts()
     {
         try
         {
-            Loading.Show("Cargando menú...");
             Products.Clear();
             var products = await _repo.Execute();
 
@@ -124,9 +140,10 @@ public partial class MenuComponentViewModel : ViewModelBase
                 Products.Add(table);
             }
         }
-        finally
+        catch (System.Exception ex)
         {
-            Loading.Hide();
+            System.Console.WriteLine(ex.Message);
+            throw;
         }
 
     }
@@ -136,7 +153,6 @@ public partial class MenuComponentViewModel : ViewModelBase
     {
         try
         {
-            Loading.Show("Cargando menú...");
             var categorias = await _categorias.Execute();
             foreach (var categoria in categorias)
             {
@@ -148,11 +164,6 @@ public partial class MenuComponentViewModel : ViewModelBase
             System.Console.WriteLine(ex.Message);
             throw;
         }
-        finally
-        {
-            Loading.Hide();
-        }
-
     }
 
     [RelayCommand]

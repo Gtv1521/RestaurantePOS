@@ -81,20 +81,20 @@
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
           <Button Classes="Outline" Command="{Binding CargarCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-rotate" FontSize="12" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-rotate" FontSize="12" VerticalAlignment="Center"/> -->
               <TextBlock Text="Recargar"/>
             </StackPanel>
           </Button>
           <Button Classes="Outline" Command="{Binding MostrarDescubrimientoCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-magnifying-glass" FontSize="12" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-magnifying-glass" FontSize="12" VerticalAlignment="Center"/> -->
               <TextBlock Text="Buscar impresoras"/>
             </StackPanel>
           </Button>
           <Button Background="{DynamicResource BotonAdd}" Padding="16,8" CornerRadius="6"
                   Command="{Binding NuevoCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <i:Icon Value="fa-solid fa-plus" Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/>
+              <!-- <i:Icon Value="fa-solid fa-plus" Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/> -->
               <TextBlock Text="Nueva impresora" Foreground="{DynamicResource TextoColor}" FontWeight="SemiBold"/>
             </StackPanel>
           </Button>
@@ -119,7 +119,7 @@
                       IsEnabled="{Binding IsDiscovering, Converter={StaticResource InvertBoolConverter}}"
                       Command="{Binding DescubrirCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <i:Icon Value="fa-solid fa-wifi" Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/>
+                  <!-- <i:Icon Value="fa-solid fa-wifi" Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/> -->
                   <TextBlock Text="Escanear" Foreground="{DynamicResource TextoColor}" FontWeight="SemiBold"/>
                 </StackPanel>
               </Button>
@@ -135,8 +135,7 @@
                       <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Grid.Column="0" Spacing="3">
                           <StackPanel Orientation="Horizontal" Spacing="8">
-                            <i:Icon Value="fa-solid fa-network-wired" FontSize="12" VerticalAlignment="Center"
-                                    Foreground="{DynamicResource TextoColor}"/>
+                            <!-- <i:Icon Value="fa-solid fa-network-wired" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextoColor}"/> -->
                             <TextBlock Classes="PrinterName" FontSize="13" Text="{Binding Name}"/>
                             <Border Background="{DynamicResource BotonAdd}" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
                               <TextBlock Text="{Binding ConnectionTypeTexto}" FontSize="10" Foreground="White"/>
@@ -177,8 +176,7 @@
                     <Grid ColumnDefinitions="*,Auto">
                       <StackPanel Grid.Column="0" Spacing="4">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                          <i:Icon Value="fa-solid fa-print" FontSize="14" VerticalAlignment="Center"
-                                  Foreground="{DynamicResource TextoColor}"/>
+                          <!-- <i:Icon Value="fa-solid fa-print" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource TextoColor}"/> -->
                           <TextBlock Classes="PrinterName" Text="{Binding Name}"/>
                           <Border Background="{DynamicResource BotonAdd}" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
                             <TextBlock Text="{Binding ConnectionTypeTexto}" FontSize="10" Foreground="White"/>
@@ -199,12 +197,12 @@
                         <Button Classes="Outline"
                                 Command="{Binding #Root.DataContext.EditarCommand}"
                                 CommandParameter="{Binding}">
-                          <i:Icon Value="fa-solid fa-pen" FontSize="12"/>
+                          <!-- <i:Icon Value="fa-solid fa-pen" FontSize="12"/> -->
                         </Button>
                         <Button Classes="IconDanger"
                                 Command="{Binding #Root.DataContext.EliminarCommand}"
                                 CommandParameter="{Binding}">
-                          <i:Icon Value="fa-solid fa-trash" FontSize="12"/>
+                          <!-- <i:Icon Value="fa-solid fa-trash" FontSize="12"/> -->
                         </Button>
                       </StackPanel>
                     </Grid>
@@ -273,7 +271,7 @@
                       IsEnabled="{Binding IsSaving, Converter={StaticResource InvertBoolConverter}}"
                       Command="{Binding GuardarCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <i:Icon Value="fa-solid fa-floppy-disk" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                  <!-- <i:Icon Value="fa-solid fa-floppy-disk" Foreground="White" FontSize="12" VerticalAlignment="Center"/> -->
                   <TextBlock Text="Guardar" Foreground="White" FontWeight="SemiBold"/>
                 </StackPanel>
               </Button>

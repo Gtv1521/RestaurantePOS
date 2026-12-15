@@ -95,7 +95,7 @@
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
             <Button Classes="Primary"  Command="{Binding AgregarUsuarioCommand}">
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <i:Icon Value="fa-solid fa-plus"  Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/>
+                <!-- <i:Icon Value="fa-solid fa-plus"  Foreground="{DynamicResource TextoColor}" FontSize="12" VerticalAlignment="Center"/> -->
                 <TextBlock Text="Agregar Usuario" Foreground="{DynamicResource TextoColor}" />
               </StackPanel>
             </Button>

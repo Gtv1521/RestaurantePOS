@@ -95,7 +95,6 @@
                                     IsEnabled="{Binding Open}"
                                     />
                             <Button Classes="MesaActionButton"
-                                    i:Attached.Icon="fa-solid fa-plus"
                                     FontWeight="Black"
                                     Foreground="Blue"
                                     IsEnabled="{Binding Vacio}"

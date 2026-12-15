@@ -2,7 +2,6 @@
         xmlns:b="using:MiComanderaApp.Presentation.Services"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
         xmlns:vm="using:MiComanderaApp.ViewModels.Dialogs.Modals"
         xmlns:models="using:MiComanderaApp.Core.Domain.Models"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -18,6 +17,7 @@
         WindowState="Maximized"
         x:Name="Root"
         >
+        <!-- xmlns:i="https://github.com/projektanker/icons.avalonia" -->
 
 
         <Grid RowDefinitions="*, *">
@@ -60,7 +60,7 @@
                                                                                                 </StackPanel>
                                                                                                 <Button Grid.Column="1" Command="{Binding #Root.DataContext.QuitarCommand}" CommandParameter="{Binding}"
                                                                                                         Background="Transparent" BorderThickness="0" Padding="6" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                                                                        <i:Icon Value="fa-solid fa-trash" Foreground="#E06A28" FontSize="14"/>
+                                                                                                        <!-- <i:Icon Value="fa-solid fa-trash" Foreground="#E06A28" FontSize="14"/> -->
                                                                                                 </Button>
                                                                                         </Grid>
                                                                                 </Border>
@@ -115,7 +115,7 @@
                                 IsVisible="{Binding BotonTeclado}"
                                 >
                                 <StackPanel>
-                                        <Button i:Attached.Icon="fa-solid fa-chevron-up" Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
+                                        <Button Background="{DynamicResource FondoPrincipal}"  Classes="KeypadBtn" Command="{Binding VerTecladoCommand}" />
                                 </StackPanel>
                         </Border>
 

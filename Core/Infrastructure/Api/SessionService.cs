@@ -29,6 +29,7 @@ namespace MiComanderaApp.Infrastructure.Api
         public async Task<SessionModel> LoginAsync(string pinCode)
         {
             _ = ClearSessionAsync();
+
             var response = await _httpClient.PostAsJsonAsync($"{_url}/Login", new { pin = pinCode });
 
             if (response.StatusCode == HttpStatusCode.BadRequest)
@@ -40,7 +41,6 @@ namespace MiComanderaApp.Infrastructure.Api
             response.EnsureSuccessStatusCode();
 
             var result = await response.Content.ReadFromJsonAsync<SessionModel?>();
-            Console.WriteLine($"Resultado del login: {result?.NombreCompleto}");
             Model = result;
             return result ?? throw new InvalidOperationException("La respuesta del servidor fue nula.");
         }

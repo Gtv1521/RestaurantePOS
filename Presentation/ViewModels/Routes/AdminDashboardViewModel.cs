@@ -44,7 +44,6 @@ public partial class AdminDashboardViewModel : ViewModelBase
 
     public void InitializeComponent()
     {
-        Console.WriteLine($"Usuario en login: {_userSesion.Model?.NombreCompleto}");
         User = _userSesion.Model!;
         VistaActual = _factory.Create<EstadisticasComponentViewModel>();
     }
